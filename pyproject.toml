@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rvcov"
+version = "0.1.0"
+description = "RISC-V Embedded C Code Coverage via PC Trace"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [
+    {name = "Embedded Coverage Team"},
+]
+dependencies = [
+    "pyelftools>=0.30",
+    "jinja2>=3.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+]
+
+[project.scripts]
+rvcov = "rvcov.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["rvcov*"]
